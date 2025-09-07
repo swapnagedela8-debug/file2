@@ -1,0 +1,25 @@
+
+- name: Install nginx and deploy custom page
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Create index.html
+      copy:
+        dest: /var/www/html/index.html
+        content: "hi jenkins ansible"
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
